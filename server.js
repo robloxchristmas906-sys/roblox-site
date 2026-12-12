@@ -3,27 +3,52 @@ const path = require("path");
 
 const app = express();
 
+app.use(express.json());
 app.use(express.static(__dirname));
 
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "index.html"));
 });
 
-app.post("/submit", express.json(), (req, res) => {
+app.post("/submit", async (req, res) => {
     const { username } = req.body;
 
-    if (!username) {
+    if (!username || !/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
         return res.status(400).json({
             success: false
         });
     }
 
-    console.log("Новый ник Roblox:", username);
+    const token = process.env.BOT_TOKEN;
+    const chatId = process.env.CHAT_ID;
 
-    res.json({
-        success: true,
-        message: "Ник принят!"
-    });
+    if (!token || !chatId) {
+        return res.status(500).json({
+            success: false
+        });
+    }
+
+    try {
+        const response = await fetch(
+            `https://api.telegram.org/bot${token}/sendMessage`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    chat_id: chatId,
+                    text: "Новый Roblox никнейм: " + username
+                })
+            }
+        );
+
+        if (!response.ok) throw new Error("Telegram error");
+
+        res.json({ success: true });
+    } catch {
+        res.status(500).json({ success: false });
+    }
 });
 
 const PORT = process.env.PORT || 3000;
