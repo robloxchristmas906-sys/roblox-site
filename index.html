@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roblox Account</title>
+<style>
+body {
+    background: #17191f;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+.box {
+    background: #242832;
+    padding: 30px;
+    border-radius: 15px;
+    width: 85%;
+    max-width: 350px;
+    text-align: center;
+}
+input, button {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 8px;
+}
+button {
+    background: #00a2ff;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+<div class="box">
+    <h2>ROBLOX</h2>
+    <p>Создай свой код для сайта</p>
+
+    <form id="form">
+        <input id="username" placeholder="Roblox Username" required>
+        <input id="code" type="password"
+        placeholder="Придуманный код" required>
+        <button type="submit">Отправить</button>
+    </form>
+
+    <p id="message"></p>
+</div>
+
+<script>
+document.getElementById("form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const username = document.getElementById("username").value;
+    const code = document.getElementById("code").value;
+
+    document.getElementById("message").textContent =
+        "Данные приняты! Спасибо, " + username + "!";
+
+    document.getElementById("form").reset();
+});
+</script>
+</body>
+</html>
