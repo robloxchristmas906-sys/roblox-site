@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Roblox Account</title>
+<title>Roblox Fan Site</title>
 <style>
 body {
     background: #17191f;
@@ -41,13 +41,12 @@ button {
 </head>
 <body>
 <div class="box">
-    <h2>ROBLOX</h2>
-    <p>Создай свой код для сайта</p>
+    <h2>ROBLOX FAN SITE</h2>
+    <p>Введи свой Roblox-ник для демонстрации.</p>
 
     <form id="form">
-        <input id="username" placeholder="Roblox Username" required>
-        <input id="code" type="password"
-        placeholder="Придуманный код" required>
+        <input id="username"
+        placeholder="Roblox Username" required>
         <button type="submit">Отправить</button>
     </form>
 
@@ -55,16 +54,33 @@ button {
 </div>
 
 <script>
-document.getElementById("form").addEventListener("submit", function(e) {
+document.getElementById("form").addEventListener("submit", async function(e) {
     e.preventDefault();
 
-    const username = document.getElementById("username").value;
-    const code = document.getElementById("code").value;
+    const username = document.getElementById("username").value.trim();
+    const message = document.getElementById("message");
 
-    document.getElementById("message").textContent =
-        "Данные приняты! Спасибо, " + username + "!";
+    try {
+        const response = await fetch("/submit", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ username })
+        });
 
-    document.getElementById("form").reset();
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error("Ошибка отправки");
+        }
+
+        message.textContent = "Ник успешно отправлен!";
+        this.reset();
+
+    } catch (error) {
+        message.textContent = "Не удалось отправить ник. Попробуй позже.";
+    }
 });
 </script>
 </body>
