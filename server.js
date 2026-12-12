@@ -11,21 +11,17 @@ app.get("/", (req, res) => {
 });
 
 app.post("/submit", async (req, res) => {
-    const { username } = req.body;
+    const { username } = req.body || {};
 
     if (!username || !/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
-        return res.status(400).json({
-            success: false
-        });
+        return res.status(400).json({ success: false });
     }
 
     const token = process.env.BOT_TOKEN;
     const chatId = process.env.CHAT_ID;
 
     if (!token || !chatId) {
-        return res.status(500).json({
-            success: false
-        });
+        return res.status(500).json({ success: false });
     }
 
     try {
@@ -43,11 +39,15 @@ app.post("/submit", async (req, res) => {
             }
         );
 
-        if (!response.ok) throw new Error("Telegram error");
+        if (!response.ok) {
+            throw new Error("Telegram error");
+        }
 
-        res.json({ success: true });
-    } catch {
-        res.status(500).json({ success: false });
+        return res.json({ success: true });
+
+    } catch (error) {
+        console.error("Ошибка отправки:", error.message);
+        return res.status(500).json({ success: false });
     }
 });
 
