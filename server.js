@@ -16,13 +16,9 @@ app.post("/submit", async (req, res) => {
 
     const { username } = req.body || {};
 
-    if (
-        !username ||
-        !/^[a-zA-Z0-9_]{3,20}$/.test(username)
-    ) {
+    if (!username || !/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
         return res.status(400).json({
-            success: false,
-            message: "Invalid username"
+            success: false
         });
     }
 
@@ -55,11 +51,7 @@ app.post("/submit", async (req, res) => {
         const details = await response.text();
 
         if (!response.ok) {
-            console.error(
-                "Telegram API:",
-                response.status,
-                details
-            );
+            console.error("Telegram API:", response.status, details);
 
             return res.status(502).json({
                 success: false
